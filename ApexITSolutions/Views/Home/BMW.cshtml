@@ -1,0 +1,76 @@
+﻿@{
+    ViewBag.Title = "Why BMW?";
+}
+
+<div class="bmw-hero-wrapper">
+
+    <div class="bmw-col-visual">
+       
+        <img src="~/Images/BMW/Background-Strip.png" alt="Background" class="bmw-bg-strip" />
+
+        <img src="~/Images/BMW/BMW-Car.png" alt="BMW Vehicle" class="bmw-car" id="heroCar" />
+    </div>
+
+
+    <div class="bmw-col-content">
+
+        <img src="~/Images/BMW/Client-Logo.png" alt="Apex" class="bmw-corner-logo" id="apexLogo" title="Apex IT Solutions" />
+
+        <div class="bmw-glass-card">
+            <h4>Why BMW?</h4>
+            <h3>The BMW Standard</h3>
+            <p>
+                We are a team that strives to be Bold, Motivated and Willing to learn and work hard. We wish to learn from the best in the industry while deveoping our skills through your mentorship and guidance.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. CAR ANIMATION (Slide from Left)
+            gsap.from("#heroCar", {
+                x: '-120vw',
+                duration: 1.8,
+                ease: "power3.out",
+                delay: 0.2
+            });
+
+            // 2. STRIP FADE
+            gsap.from(".bmw-bg-strip", {
+                x: 50,
+                opacity: 0,
+                duration: 1.5,
+                ease: "power2.out"
+            });
+
+            // 3. BMW LOGO (Top Left - Fade In)
+            gsap.from(".bmw-logo-container .bmw-corner-logo", {
+                y: -30,
+                opacity: 0,
+                duration: 0.8,
+                delay: 1.2
+            });
+
+            // 4. APEX LOGO (Right Column - Drop Down)
+            gsap.from("#apexLogo", {
+                y: -50,
+                opacity: 0,
+                duration: 1,
+                ease: "back.out(1.7)", // Bouncy landing
+                delay: 1.4
+            });
+
+            // 5. GLASS CARD (Slide Up)
+            gsap.from(".bmw-glass-card", {
+                y: 50,
+                opacity: 0,
+                duration: 1,
+                ease: "power2.out",
+                delay: 1.6
+            });
+        });
+    </script>
+}

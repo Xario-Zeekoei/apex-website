@@ -1,0 +1,102 @@
+﻿@using System.Web.Optimization
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - APEX IT Solutions</title>
+    <link href="~/Images/apex-logo-white.png" rel="icon" />
+
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <link rel="stylesheet" href="~/Content/_SharedStyles.css" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div id="canvas-container"></div>
+
+    <div class="pill-nav-container">
+        <nav class="pill-nav">
+            <a href="@Url.Action("Index", "Home")" class="pill-logo">
+                <img src="~/Images/apex-logo-white.png" alt="APEX" />
+            </a>
+
+            <div class="pill-nav-items desktop-only">
+                <ul class="pill-list">
+                    <li class="pill-list-item">
+                        <a href="@Url.Action("Index", "Home")" class="pill-link">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Home</span>
+                                <span class="pill-label-hover">Home</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="pill-list-item">
+                        <a href="@Url.Action("Team", "Home")" class="pill-link">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Team</span>
+                                <span class="pill-label-hover">Team</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="pill-list-item">
+                        <a href="@Url.Action("Structure", "Home")" class="pill-link">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Structure</span>
+                                <span class="pill-label-hover">Structure</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li class="pill-list-item">
+                        <a href="@Url.Action("BMW", "Home")" class="pill-link">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Why BMW?</span>
+                                <span class="pill-label-hover">Why BMW?</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <button class="mobile-menu-button mobile-only" id="mobileMenuBtn">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+
+        <div class="mobile-menu-popover mobile-only" id="mobileMenuPopover">
+            <a href="@Url.Action("Index", "Home")" class="mobile-menu-link">Home</a>
+            <a href="@Url.Action("Team", "Home")" class="mobile-menu-link">Team</a>
+            <a href="@Url.Action("Structure", "Home")" class="mobile-menu-link">Structure</a>
+            <a href="@Url.Action("BMW", "Home")" class="mobile-menu-link">Why BMW?</a>
+        </div>
+    </div>
+
+    <div class="container body-content">
+        @RenderBody()
+    </div>
+
+    <footer>
+        <div class="container">
+            <img src="~/Images/apex-logo-white.png" alt="APEX" class="logo-footer" />
+            <p> @DateTime.Now.Year - Team 02 Apex IT Solutions</p>
+        </div>        
+</footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+
+
+    @RenderSection("scripts", required: false)
+    <script src="@Url.Content("~/Scripts/_LayoutScripts.js")"></script>
+</body>
+</html>

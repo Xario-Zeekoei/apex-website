@@ -1,0 +1,1002 @@
+﻿/* ========================================
+   APEX IT SOLUTIONS - MASTER STYLESHEET
+   ======================================== */
+
+/* --- COLOR PALETTE & VARIABLES --- */
+:root {
+    --primary-brown: #684d37;
+    --secondary-beige: #e5dbd2;
+    --tertiary-cream: #fff9f3;
+    --black: #000000;
+    --white: #ffffff;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-medium: rgba(0, 0, 0, 0.15);
+    --shadow-dark: rgba(0, 0, 0, 0.2);
+    /* GSAP Nav Variables */
+    --nav-base: #684d37;
+    --nav-pill-bg: #fff9f3;
+    --nav-pill-text: #684d37;
+    --nav-hover-text: #000000;
+}
+
+/* --- 1. TYPOGRAPHY AND BASE STYLES --- */
+body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--tertiary-cream);
+    color: var(--black);
+    line-height: 1.6;
+    padding-top: 140px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--primary-brown);
+    font-weight: 600;
+}
+
+.lead {
+    color: var(--primary-brown);
+    font-weight: 400;
+}
+
+/* --- 2. LOGO STYLES --- */
+.logo-navbar {
+    height: 45px;
+    width: auto;
+    transition: transform 0.3s ease;
+}
+
+    .logo-navbar:hover {
+        transform: scale(1.05);
+    }
+
+.logo-hero {
+    height: 120px;
+    width: auto;
+    margin-bottom: 1.5rem;
+}
+
+.logo-footer {
+    height: 60px;
+    width: auto;
+    margin-bottom: 1rem;
+}
+
+/* --- 3. NAVIGATION BAR --- */
+.navbar-dark.bg-dark {
+    background-color: var(--primary-brown) !important;
+    box-shadow: 0 2px 4px var(--shadow-light);
+}
+
+.navbar-brand {
+    color: var(--white) !important;
+    font-weight: 700;
+    font-size: 1.5rem;
+    transition: color 0.3s ease;
+}
+
+    .navbar-brand:hover {
+        color: var(--secondary-beige) !important;
+    }
+
+.nav-link {
+    color: var(--white) !important;
+    font-weight: 500;
+    transition: color 0.3s ease, transform 0.3s ease;
+    padding: 0.5rem 1rem !important;
+}
+
+    .nav-link:hover {
+        color: var(--secondary-beige) !important;
+        transform: translateY(-2px);
+    }
+
+.navbar-toggler {
+    border-color: var(--white);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* --- 4. BUTTONS --- */
+.btn-primary {
+    background-color: var(--primary-brown) !important;
+    border-color: var(--primary-brown) !important;
+    color: var(--white) !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+}
+
+    .btn-primary:hover {
+        background-color: #52392a !important;
+        border-color: #52392a !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px var(--shadow-medium);
+    }
+
+.btn-outline-primary {
+    color: var(--primary-brown) !important;
+    border-color: var(--primary-brown) !important;
+    background-color: transparent !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 0.5rem;
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--primary-brown) !important;
+        color: var(--white) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px var(--shadow-medium);
+    }
+
+.btn-danger {
+    background-color: #c9302c !important;
+    border-color: #c9302c !important;
+    transition: all 0.3s ease;
+}
+
+    .btn-danger:hover {
+        background-color: #ac2925 !important;
+        transform: translateY(-2px);
+    }
+
+.btn-outline-info {
+    color: var(--primary-brown) !important;
+    border-color: var(--primary-brown) !important;
+    transition: all 0.3s ease;
+}
+
+    .btn-outline-info:hover {
+        background-color: var(--primary-brown) !important;
+        color: var(--white) !important;
+    }
+
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.25rem;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* --- 5. JUMBOTRON / HERO SECTION --- */
+.jumbotron {
+    background-color: var(--white) !important;
+    border-radius: 1rem !important;
+    border: 2px solid var(--secondary-beige);
+    box-shadow: 0 4px 12px var(--shadow-light);
+    padding: 3rem 2rem;
+}
+
+    .jumbotron h1 {
+        color: var(--primary-brown) !important;
+        font-weight: 700;
+    }
+
+    .jumbotron .lead {
+        color: var(--primary-brown);
+        font-size: 1.5rem;
+    }
+
+    .jumbotron hr {
+        border-top: 2px solid var(--secondary-beige);
+        margin: 2rem 0;
+    }
+
+    .jumbotron p {
+        color: var(--black);
+    }
+
+/* --- 6. CARDS --- */
+.card {
+    border-radius: 1rem;
+    overflow: hidden;
+    border: none;
+    background-color: var(--white);
+    transition: all 0.3s ease;
+}
+
+.card-header {
+    background-color: var(--primary-brown) !important;
+    color: var(--white) !important;
+    border-bottom: none;
+    font-weight: 600;
+}
+
+    .card-header.bg-primary {
+        background-color: var(--primary-brown) !important;
+    }
+
+.card-body {
+    padding: 2rem;
+}
+
+.card-title {
+    color: var(--primary-brown);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.card-text {
+    color: var(--black);
+}
+
+.card-footer {
+    background-color: var(--secondary-beige) !important;
+    border-top: none;
+    padding: 1rem;
+}
+
+.shadow, .shadow-sm, .shadow-lg {
+    box-shadow: 0 4px 12px var(--shadow-light) !important;
+}
+
+/* Hover Lift Effect */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+    .hover-lift:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px var(--shadow-medium) !important;
+    }
+
+/* --- 7. BADGES --- */
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+
+    .badge.bg-secondary {
+        background-color: var(--primary-brown) !important;
+        color: var(--white) !important;
+    }
+
+/* --- 8. BACKGROUNDS --- */
+.bg-light {
+    background-color: var(--secondary-beige) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-brown) !important;
+}
+
+.bg-dark {
+    background-color: var(--primary-brown) !important;
+}
+
+.section-bg-cream {
+    background-color: var(--tertiary-cream);
+    padding: 3rem 0;
+}
+
+.section-bg-beige {
+    background-color: var(--secondary-beige);
+    padding: 3rem 0;
+}
+
+/* --- 9. TEXT COLORS --- */
+.text-primary {
+    color: var(--primary-brown) !important;
+}
+
+.text-secondary {
+    color: var(--black) !important;
+    opacity: 0.7;
+}
+
+.text-muted {
+    color: var(--black) !important;
+    opacity: 0.6;
+}
+
+.text-dark {
+    color: var(--black) !important;
+}
+
+.text-white {
+    color: var(--white) !important;
+}
+
+/* --- 10. IMAGES --- */
+.rounded-circle {
+    box-shadow: 0 4px 12px var(--shadow-light);
+    border: 4px solid var(--secondary-beige) !important;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* --- 11. VIDEO CONTAINER --- */
+.video-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px var(--shadow-light);
+}
+
+    .video-container video {
+        display: block;
+        border-radius: 1rem;
+    }
+
+/* --- 12. CAROUSEL --- */
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+}
+
+.carousel-image {
+    width: 100%;
+    height: auto;
+    display: none;
+    transition: opacity 0.5s ease;
+}
+
+    .carousel-image.active {
+        display: block;
+    }
+
+.carousel-controls {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+}
+
+.carousel-btn {
+    background-color: rgba(104, 77, 55, 0.8);
+    color: var(--white);
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px var(--shadow-light);
+}
+
+    .carousel-btn:hover {
+        background-color: var(--primary-brown);
+        box-shadow: 0 4px 12px var(--shadow-medium);
+        transform: scale(1.1);
+    }
+
+    .carousel-btn span {
+        font-size: 12px;
+    }
+
+/* --- 13. DIVIDERS --- */
+hr {
+    border-top: 2px solid var(--secondary-beige);
+    margin: 2rem 0;
+}
+
+/* --- 14. FOOTER --- */
+footer {
+    background-color: var(--primary-brown);
+    color: var(--white);
+    padding: 2rem 0;
+    margin-top: 3rem;
+    text-align: center;
+}
+
+    footer p {
+        margin: 0;
+        color: var(--white);
+    }
+
+/* --- 15. CONTAINER --- */
+.container {
+    max-width: 1200px;
+}
+
+.body-content {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    min-height: calc(100vh - 200px);
+}
+
+/* --- 16. UTILITIES --- */
+.border-0 {
+    border: none !important;
+}
+
+.rounded-lg {
+    border-radius: 1rem !important;
+}
+
+.rounded-top {
+    border-top-left-radius: 1rem !important;
+    border-top-right-radius: 1rem !important;
+}
+
+/* --- 17. RESPONSIVE --- */
+@media (max-width: 768px) {
+    .logo-hero {
+        height: 80px;
+    }
+
+    .logo-navbar {
+        height: 35px;
+    }
+
+    .jumbotron {
+        padding: 2rem 1rem;
+    }
+
+        .jumbotron h1 {
+            font-size: 2rem;
+        }
+
+    .card-body {
+        padding: 1.5rem;
+    }
+
+    .btn-lg {
+        padding: 0.75rem 1.5rem;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .logo-hero {
+        height: 60px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+}
+
+/* --- 18. ICONS --- */
+.fa {
+    margin-right: 0.5rem;
+}
+
+.text-danger {
+    color: #c9302c !important;
+}
+
+/* --- 19. PROFILE --- */
+.card-img-top-container {
+    background-color: var(--secondary-beige);
+    padding: 2rem;
+}
+
+/* --- 20. FORMS --- */
+input, textarea, select {
+    border-color: var(--secondary-beige) !important;
+}
+
+    input:focus, textarea:focus, select:focus {
+        border-color: var(--primary-brown) !important;
+        box-shadow: 0 0 0 0.2rem rgba(104, 77, 55, 0.25) !important;
+    }
+
+    a:focus, button:focus, input:focus {
+        outline: 2px solid var(--primary-brown);
+        outline-offset: 2px;
+    }
+
+/* --- 21. TRANSITIONS --- */
+* {
+    transition-timing-function: ease;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-brown);
+    transition: color 0.3s ease;
+}
+
+    a:hover {
+        color: #52392a;
+    }
+
+
+/* ========================================
+   UI STYLES (Nav, Animation, Layouts)
+   ======================================== */
+
+/* --- NAV CONTAINER --- */
+.pill-nav-container {
+    position: fixed !important;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+    width: auto;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    height: auto;
+}
+
+.pill-nav {
+    display: flex !important;
+    align-items: center !important;
+    gap: 15px;
+    width: auto;
+    backdrop-filter: blur(5px);
+    border-radius: 60px;
+}
+
+.pill-logo {
+    width: 75px !important;
+    height: 75px !important;
+    border-radius: 50%;
+    background: var(--nav-base);
+    padding: 12px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px var(--shadow-dark);
+    flex-shrink: 0;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+    .pill-logo:hover {
+        transform: scale(1.15);
+    }
+
+    .pill-logo img {
+        width: 100% !important;
+        height: auto !important;
+        display: block;
+        object-fit: contain;
+    }
+
+.pill-nav-items {
+    background: var(--nav-base);
+    border-radius: 50px;
+    padding: 5px;
+    display: flex !important;
+    align-items: center !important;
+    height: 55px;
+    box-shadow: 0 4px 12px var(--shadow-light);
+}
+
+ul.pill-list {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    height: 100%;
+    gap: 5px;
+}
+
+li.pill-list-item {
+    height: 100%;
+    display: flex !important;
+    align-items: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.pill-link {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 24px !important;
+    background: var(--nav-pill-bg);
+    color: var(--nav-pill-text) !important;
+    border-radius: 30px;
+    text-decoration: none !important;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    overflow: hidden;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.label-stack {
+    display: grid;
+    grid-template-areas: "stack";
+    place-items: center;
+    position: relative;
+    z-index: 2;
+    line-height: 1;
+}
+
+.pill-label {
+    grid-area: stack;
+    display: block;
+    color: var(--nav-pill-text);
+}
+
+.pill-label-hover {
+    grid-area: stack;
+    display: block;
+    color: var(--nav-hover-text);
+    opacity: 0;
+}
+
+.hover-circle {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--nav-base);
+    z-index: 1;
+    pointer-events: none;
+    transform: translate(-50%, 50%) scale(0);
+}
+
+.mobile-only {
+    display: none !important;
+}
+
+.mobile-menu-button {
+    width: 55px;
+    height: 55px;
+    background: var(--nav-base);
+    border-radius: 50%;
+    border: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    box-shadow: 0 4px 12px var(--shadow-light);
+}
+
+.hamburger-line {
+    width: 20px;
+    height: 2px;
+    background: white;
+    display: block;
+}
+
+.mobile-menu-popover {
+    display: none;
+    position: absolute;
+    top: 85px;
+    width: 300px;
+    background: var(--tertiary-cream);
+    border: 2px solid var(--nav-base);
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    z-index: 9999;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.mobile-menu-link {
+    display: block;
+    padding: 12px;
+    color: var(--nav-base);
+    font-weight: bold;
+    text-decoration: none !important;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+    .desktop-only {
+        display: none !important;
+    }
+
+    .mobile-only {
+        display: flex !important;
+    }
+
+    .mobile-menu-popover {
+        display: none;
+    }
+
+    .pill-nav {
+        width: 90%;
+        justify-content: space-between;
+        padding: 0 10px;
+    }
+
+    .pill-logo {
+        width: 60px !important;
+        height: 60px !important;
+    }
+}
+
+/* --- ANIMATED BACKGROUND & HERO --- */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: var(--tertiary-cream);
+}
+
+.hero-section {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero-logo {
+    width: auto;
+    height: 100px;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 10px 20px rgba(104, 77, 55, 0.3));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* --- GLASSMORPHISM --- */
+.glass-panel {
+    background: rgba(255, 249, 243, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 8px 32px rgba(104, 77, 55, 0.1);
+}
+
+.content-section {
+    position: relative;
+    padding: 4rem 0;
+    background: linear-gradient(to bottom, transparent, var(--tertiary-cream) 20%);
+}
+
+/* --- MASONRY --- */
+#masonry-root {
+    position: relative;
+    width: 100%;
+    margin: 2rem auto 4rem auto;
+}
+
+.masonry-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    padding: 10px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.masonry-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: box-shadow 0.3s ease;
+}
+
+.masonry-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: block;
+}
+
+.masonry-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(104, 77, 55, 0.6), rgba(229, 219, 210, 0.6));
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* ========================================
+   BMW PAGE SPECIFIC STYLES (Split Screen)
+   ======================================== */
+
+.bmw-hero-wrapper {
+    display: flex;
+    width: 100%;
+    height: calc(100vh - 140px);
+    min-height: 600px;
+    overflow: hidden;
+    position: relative;
+}
+
+.bmw-col-visual {
+    position: relative;
+    width: 60%;
+    height: 100%;
+}
+
+.bmw-bg-strip {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: auto;
+    max-width: 90%;
+    object-fit: cover;
+    z-index: 1;
+    opacity: 0.9;
+    -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 70%, rgba(0,0,0,0));
+    mask-image: linear-gradient(to left, rgba(0,0,0,1) 70%, rgba(0,0,0,0));
+}
+
+.bmw-car {
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    height: auto;
+    width: 85%;
+    max-width: 800px;
+    filter: drop-shadow(0 30px 60px rgba(0,0,0,0.5));
+}
+
+.bmw-logo-container {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    z-index: 10;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.bmw-corner-logo {
+    height: 150px;
+    width: auto;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+    transition: transform 0.3s ease;
+}
+
+    .bmw-corner-logo:hover {
+        transform: scale(1.1);
+    }
+
+.bmw-col-content {
+    position: relative;
+    width: 40%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    z-index: 20;
+    gap: 0.5rem;
+}
+
+    .bmw-col-content .bmw-corner-logo {
+        height: 100px;
+        width: auto;
+        margin-bottom: 0;
+        filter: drop-shadow(0 5px 15px rgba(255,255,255,0.5));
+    }
+
+.bmw-glass-card {
+    width: 100%;
+    max-width: 450px;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-left: 6px solid var(--primary-brown);
+    box-shadow: 0 15px 40px rgba(104, 77, 55, 0.15);
+}
+
+    .bmw-glass-card h4 {
+        font-size: 0.85rem;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .bmw-glass-card h3 {
+        font-size: 1.75rem;
+        color: var(--primary-brown);
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .bmw-glass-card p {
+        font-size: 1rem;
+        color: #333;
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+    }
+
+        .bmw-glass-card p:last-child {
+            margin-bottom: 0;
+        }
+
+@media (max-width: 1200px) {
+    .bmw-hero-wrapper {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .bmw-col-visual, .bmw-col-content {
+        width: 100%;
+    }
+
+    .bmw-col-visual {
+        height: 400px;
+        overflow: hidden;
+    }
+
+    .bmw-bg-strip {
+        max-width: 80%;
+        opacity: 0.4;
+    }
+
+    .bmw-car {
+        width: 80%;
+        left: 50%;
+    }
+
+    .bmw-col-content {
+        padding: 2rem 1rem;
+    }
+
+    .bmw-glass-card {
+        padding: 2rem;
+        border-left: none;
+        border-top: 6px solid var(--primary-brown);
+    }
+
+    .bmw-logo-container {
+        flex-direction: row;
+        top: 20px;
+        left: 20px;
+    }
+}

@@ -1,0 +1,56 @@
+﻿@using ApexITSolutions.Models
+@model List<TeamCardViewModel>
+@{
+    ViewBag.Title = "Meet the Team";
+}
+<head>
+    <link rel="stylesheet" href="~/Content/_SharedStyles.css" />
+</head>
+
+    <div class="text-center mb-5">
+        <h2 class="display-4 text-primary">Meet the Apex Team</h2>
+        <p class="lead text-secondary">Click on a card to view the member's full profile, academic details, and contact information.</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        @if (Model != null)
+        {
+            foreach (var member in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-lg border-0 hover-lift"
+                         onclick="location.href='@Url.Action("Member", "Home", new { id = member.Id })'">
+                        <div class="card-img-top-container d-flex justify-content-center p-3">
+                            <img src="@Url.Content(member.ImageUrl)"
+                                 class="rounded-circle shadow-sm"
+                                 alt="@member.Name Profile Picture"
+                                 onerror="this.onerror=null; this.src='@Url.Content("~/Images/placeholder.jpg")';" />
+                        </div>
+                        <div class="card-body text-center">
+                            <h5 class="card-title text-dark">@member.Name</h5>
+                            <p class="card-text text-muted mb-3"><strong>@member.Role</strong></p>
+                        </div>
+                        <div class="card-footer bg-light border-0 text-center">
+                            @Html.ActionLink("View Profile", "Member", "Home", new { id = member.Id }, new { @class = "btn btn-outline-primary btn-sm" })
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center py-5">
+                <p class="text-muted">No team members found. The database connection may be unavailable.</p>
+            </div>
+        }
+    </div>
+
+    @section scripts {
+        <style>
+            .card-img-top-container img {
+                width: 150px;
+                height: 150px;
+                object-fit: cover;
+            }
+        </style>
+    }

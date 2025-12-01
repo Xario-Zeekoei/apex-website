@@ -1,0 +1,231 @@
+﻿@{
+    ViewBag.Title = "Project Structure";
+
+    // --- 1. SERVER SIDE: GET IMAGES FROM FOLDER ---
+    var imageFolder = Server.MapPath("~/Images/TeamPhotos/");
+
+    // Get all PNG and JPG files
+    var filePaths = System.IO.Directory.GetFiles(imageFolder, "*.*")
+                                       .Where(s => s.EndsWith(".png", StringComparison.OrdinalIgnoreCase) ||
+                                                   s.EndsWith(".jpg", StringComparison.OrdinalIgnoreCase) ||
+                                                   s.EndsWith(".heic", StringComparison.OrdinalIgnoreCase) ||
+                                                   s.EndsWith(".jpeg", StringComparison.OrdinalIgnoreCase));
+
+    var masonryList = new List<object>();
+    var rand = new Random();
+    int count = 1;
+
+    foreach (var file in filePaths)
+    {
+        var fileName = System.IO.Path.GetFileName(file);
+
+        // Skip files named "logo" so they don't clutter the grid
+        if (fileName.ToLower().Contains("logo")) { continue; }
+
+        masonryList.Add(new
+        {
+            id = count.ToString(),
+            img = Url.Content("~/Images/TeamPhotos/" + fileName),
+            // We assign a random height (300-600px) to force the "staggered" masonry look
+            // The CSS 'background-size: cover' will handle the actual image fitting.
+            height = rand.Next(300, 600)
+        });
+        count++;
+    }
+
+    // Convert C# List to JSON string for JavaScript
+    var jsonItems = Newtonsoft.Json.JsonConvert.SerializeObject(masonryList);
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<div class="text-center mb-5">
+    <h2 class="display-4 text-primary">Our Strengths? </h2>
+    <p class="lead text-secondary">Our long term team dynamic and history!</p>
+</div>
+
+<div class="container-fluid" style="max-width: 1400px;">
+    <div id="masonry-root"></div>
+</div>
+
+<div class="text-center mb-5">
+    <h2 class="display-4 text-primary">Team Structure & Contract</h2>
+    <p class="lead text-secondary">A quick glance at our team's organizational structure and documentation.</p>
+</div>
+
+<div class="row g-4 justify-content-center mt-5">
+    <div class="col-lg-4 col-md-10 mb-4">
+        <div class="card h-100 shadow border-0 hover-lift text-center">
+            <div class="card-body d-flex flex-column justify-content-center">
+                <h5 class="card-title text-dark">
+                    <i class="fa fa-file-pdf-o text-danger mr-2"></i> Team Contract
+                </h5>
+                <p class="card-text text-secondary align-content-center">
+                    Our prepared document detailing our team's commitments, roles, and responsibilities.
+                </p>
+                <a href="~/Documents/Team Contract.pdf" target="_blank" class="btn btn-sm btn-danger mt-auto">
+                    <i class="fa fa-external-link"></i> View Document
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8 col-md-10 mb-4">
+        <div class="card h-100 shadow border-0 hover-lift text-center">
+            <div class="card-body">
+                <h5 class="card-title text-dark">
+                    <i class="fa fa-sitemap text-primary mr-2"></i> Team Structure
+                </h5>
+                <div class="carousel-container position-relative">
+                    <img src="~/Images/apex-team-structure-1.png" alt="Team Structure 1" class="carousel-image active" />
+                    <img src="~/Images/apex-team-structure-2.png" alt="Team Structure 2" class="carousel-image" />
+                    <div class="carousel-controls">
+                        <button class="carousel-btn carousel-btn-prev" onclick="changeImage(-1)"><span>&#10094;</span></button>
+                        <button class="carousel-btn carousel-btn-next" onclick="changeImage(1)"><span>&#10095;</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        // --- CAROUSEL LOGIC ---
+        let currentImageIndex = 0;
+        const images = document.querySelectorAll('.carousel-image');
+
+        function changeImage(direction) {
+            if(images.length === 0) return;
+            images[currentImageIndex].classList.remove('active');
+            currentImageIndex = currentImageIndex + direction;
+            if (currentImageIndex >= images.length) currentImageIndex = 0;
+            else if (currentImageIndex < 0) currentImageIndex = images.length - 1;
+            images[currentImageIndex].classList.add('active');
+        }
+
+        // --- MASONRY LOGIC (Smart Aspect Ratio) ---
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // 1. GET DATA FROM SERVER
+            const items = @Html.Raw(jsonItems);
+            const container = document.getElementById('masonry-root');
+
+            // 2. BUILD HTML ELEMENTS
+            items.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'masonry-item';
+                div.setAttribute('data-id', item.id);
+                // We set opacity 0 initially so we don't see them jump around before layout
+                div.style.opacity = '0';
+
+                div.innerHTML = `
+                    <div class="masonry-inner">
+                        <div class="masonry-img" style="background-image: url('${item.img}')"></div>
+                        <div class="masonry-overlay"></div>
+                    </div>
+                `;
+
+                // Hover Effects
+                div.addEventListener('mouseenter', () => {
+                    gsap.to(div.querySelector('.masonry-inner'), { scale: 0.98, duration: 0.3, ease: 'power2.out' });
+                    gsap.to(div.querySelector('.masonry-overlay'), { opacity: 1, duration: 0.3 });
+                });
+                div.addEventListener('mouseleave', () => {
+                    gsap.to(div.querySelector('.masonry-inner'), { scale: 1, duration: 0.3, ease: 'power2.out' });
+                    gsap.to(div.querySelector('.masonry-overlay'), { opacity: 0, duration: 0.3 });
+                });
+
+                container.appendChild(div);
+            });
+
+            // 3. LAYOUT ENGINE
+            const calculateLayout = () => {
+                const width = container.getBoundingClientRect().width;
+                if(!width) return;
+
+                // Responsive Columns
+                let columns = 1;
+                if (width >= 1200) columns = 4;
+                else if (width >= 900) columns = 3;
+                else if (width >= 600) columns = 2;
+
+                const columnWidth = width / columns;
+                const colHeights = new Array(columns).fill(0);
+                const itemElements = document.querySelectorAll('.masonry-item');
+
+                itemElements.forEach((el, index) => {
+                    const itemData = items[index];
+
+                    // --- KEY FIX: CALCULATE HEIGHT BASED ON ASPECT RATIO ---
+                    // If the image hasn't loaded yet, fallback to random/default height
+                    // formula: (Real Image Height / Real Image Width) * Column Width
+                    let h = 300; // Default fallback
+                    if(itemData.aspectRatio) {
+                        h = itemData.aspectRatio * columnWidth;
+                    }
+
+                    // Shortest Column Algorithm
+                    const minVal = Math.min(...colHeights);
+                    const colIndex = colHeights.indexOf(minVal);
+
+                    const x = colIndex * columnWidth;
+                    const y = colHeights[colIndex];
+
+                    // Apply size and position
+                    el.style.width = `${columnWidth}px`;
+                    el.style.height = `${h}px`;
+
+                    // Animate into place
+                    gsap.to(el, {
+                        x: x,
+                        y: y,
+                        opacity: 1,
+                        duration: 0.6,
+                        ease: 'power3.out',
+                        delay: index * 0.05
+                    });
+
+                    colHeights[colIndex] += h;
+                });
+
+                // Set container height to tallest column
+                const maxH = Math.max(...colHeights);
+                container.style.height = `${maxH}px`;
+            };
+
+            // 4. PRELOAD IMAGES TO GET REAL DIMENSIONS
+            let loadedCount = 0;
+            if(items.length === 0) return;
+
+            items.forEach(item => {
+                const img = new Image();
+                img.src = item.img;
+
+                img.onload = () => {
+                    // Store the aspect ratio on the item object
+                    item.aspectRatio = img.naturalHeight / img.naturalWidth;
+
+                    loadedCount++;
+                    // Re-calculate layout every time an image loads to show it progressively
+                    // Or wait for all (cleaner animation):
+                    if(loadedCount === items.length) {
+                        calculateLayout();
+                    }
+                };
+
+                img.onerror = () => {
+                    loadedCount++;
+                    if(loadedCount === items.length) calculateLayout();
+                };
+            });
+
+            // Handle Resize
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(calculateLayout, 100);
+            });
+        });
+    </script>
+}
